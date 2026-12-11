@@ -7,3 +7,8 @@ __pycache__
 .pytest_cache
 .ruff_cache
 test.db
+.env
+.env.*
+env_example
+tests/
+node_modules
