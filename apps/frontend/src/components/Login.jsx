@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 
 export default function Login({ onCadastro, onVoltar, onLogin }) {
   const [email, setEmail] = useState('')
@@ -19,8 +19,8 @@ export default function Login({ onCadastro, onVoltar, onLogin }) {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          email: email,
-          senha: senha
+          email,
+          senha
         })
       })
 
@@ -30,21 +30,21 @@ export default function Login({ onCadastro, onVoltar, onLogin }) {
         } else {
           setErro('Não foi possível realizar o login.')
         }
-
         return
       }
 
       const dados = await resposta.json()
 
-      // Armazena o access token
+      if (!dados?.access_token) {
+        setErro('Resposta de autenticação inválida.')
+        return
+      }
+
       localStorage.setItem('access_token', dados.access_token)
-      console.log('Token salvo:', localStorage.getItem('access_token'))
 
-      alert('Login realizado com sucesso!')
-      
-      onLogin()
-
-      console.log('Login realizado:', dados)
+      if (typeof onLogin === 'function') {
+        onLogin()
+      }
     } catch (error) {
       console.error('Erro ao realizar login:', error)
       setErro('Não foi possível conectar ao servidor.')
@@ -67,11 +67,12 @@ export default function Login({ onCadastro, onVoltar, onLogin }) {
               <form onSubmit={handleLogin}>
 
                 <div className="mb-3">
-                  <label className="form-label">
+                  <label className="form-label" htmlFor="email">
                     E-mail
                   </label>
 
                   <input
+                    id="email"
                     type="email"
                     className="form-control"
                     placeholder="Digite seu e-mail"
@@ -82,11 +83,12 @@ export default function Login({ onCadastro, onVoltar, onLogin }) {
                 </div>
 
                 <div className="mb-3">
-                  <label className="form-label">
+                  <label className="form-label" htmlFor="senha">
                     Senha
                   </label>
 
                   <input
+                    id="senha"
                     type="password"
                     className="form-control"
                     placeholder="Digite sua senha"
@@ -118,6 +120,7 @@ export default function Login({ onCadastro, onVoltar, onLogin }) {
                 </p>
 
                 <button
+                  type="button"
                   className="btn btn-outline-primary"
                   onClick={onCadastro}
                 >
@@ -127,6 +130,7 @@ export default function Login({ onCadastro, onVoltar, onLogin }) {
 
               <div className="text-center mt-3">
                 <button
+                  type="button"
                   className="btn btn-link"
                   onClick={onVoltar}
                 >
