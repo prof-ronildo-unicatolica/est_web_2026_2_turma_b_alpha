@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+﻿from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Sequence
@@ -29,6 +29,8 @@ class EntradaCalculoReserva:
     early_check_in: bool = False
     late_check_out: bool = False
     nao_reembolsavel: bool = False
+    max_adultos: int | None = None
+    max_criancas: int | None = None
 
 
 @dataclass(frozen=True)
@@ -47,6 +49,34 @@ def _moeda(valor: Decimal) -> Decimal:
     return valor.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
+def _contar_hospedes(hospedes: Sequence[Hospede]) -> tuple[int, int]:
+    """Retorna (adultos, crianças). Criança é quem tem até 12 anos."""
+    if any(hospede.idade < 0 for hospede in hospedes):
+        raise ValueError("idade do hóspede não pode ser negativa")
+
+    quantidade_criancas = sum(1 for hospede in hospedes if hospede.idade <= 12)
+    quantidade_adultos = len(hospedes) - quantidade_criancas
+
+    return quantidade_adultos, quantidade_criancas
+
+
+def _validar_capacidade(
+    quantidade: int,
+    maximo: int | None,
+    menor_maximo_valido: int,
+    mensagem_maximo_invalido: str,
+    mensagem_excedido: str,
+) -> None:
+    if maximo is None:
+        return
+
+    if maximo < menor_maximo_valido:
+        raise ValueError(mensagem_maximo_invalido)
+
+    if quantidade > maximo:
+        raise ValueError(mensagem_excedido)
+
+
 def _validar_entrada(entrada: EntradaCalculoReserva) -> None:
     if entrada.check_out <= entrada.check_in:
         raise ValueError("check_out deve ser posterior ao check_in")
@@ -54,9 +84,22 @@ def _validar_entrada(entrada: EntradaCalculoReserva) -> None:
     if entrada.preco_diaria < ZERO:
         raise ValueError("preco_diaria não pode ser negativo")
 
-    for hospede in entrada.hospedes:
-        if hospede.idade < 0:
-            raise ValueError("idade do hóspede não pode ser negativa")
+    quantidade_adultos, quantidade_criancas = _contar_hospedes(entrada.hospedes)
+
+    _validar_capacidade(
+        quantidade_adultos,
+        entrada.max_adultos,
+        1,
+        "max_adultos deve ser pelo menos 1",
+        "quantidade de adultos excede a capacidade máxima do quarto",
+    )
+    _validar_capacidade(
+        quantidade_criancas,
+        entrada.max_criancas,
+        0,
+        "max_criancas não pode ser negativo",
+        "quantidade de crianças excede a capacidade máxima do quarto",
+    )
 
 
 def _buscar_tarifa_da_data(

@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 
 import Cadastro from './components/Cadastro'
 import HomeBusca from './components/HomeBusca'
 import Login from './components/Login'
+import MinhasReservas from './components/MinhasReservas'
 import { apiFetch } from './services/api'
 import Checkout from './components/Checkout'
 import { ReservasPage } from './components/ReservasPage'
@@ -94,7 +95,7 @@ export default function App() {
             <ul className="navbar-nav me-auto mb-2 mb-lg-0">
               <li className="nav-item">
                 <button
-                  className="nav-link btn btn-link"
+                  className={`nav-link btn btn-link ${pagina === 'home' ? 'active fw-semibold' : ''}`}
                   type="button"
                   onClick={() => setPagina('home')}
                 >
@@ -104,9 +105,9 @@ export default function App() {
 
               <li className="nav-item">
                 <button
-                  className={`nav-link btn btn-link ${pagina === 'reservas' ? 'active fw-semibold' : ''}`}
+                  className={`nav-link btn btn-link ${pagina === 'minhas-reservas' ? 'active fw-semibold' : ''}`}
                   type="button"
-                  onClick={() => setPagina('reservas')}
+                  onClick={() => setPagina('minhas-reservas')}
                 >
                   Minhas Reservas
                 </button>
@@ -195,6 +196,17 @@ export default function App() {
             tokenProp={token}
             reservaInicial={reservaSelecionada}
             onVoltar={() => setPagina('home')}
+          />
+        </div>
+      )}
+
+      {/* MINHAS RESERVAS */}
+      {pagina === 'minhas-reservas' && (
+        <div className="container pb-5">
+          <MinhasReservas
+            usuario={usuario}
+            onIrLogin={() => setPagina('login')}
+            onVoltarBusca={() => setPagina('home')}
           />
         </div>
       )}
