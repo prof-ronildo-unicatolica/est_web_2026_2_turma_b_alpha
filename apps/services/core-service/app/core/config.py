@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     # Configurações do PostgreSQL
     POSTGRES_SERVER: str = "localhost"
     POSTGRES_USER: str = "postgres"
-    POSTGRES_PASSWORD: str = "postgres"
+    POSTGRES_PASSWORD: str  # obrigatório: vem do .env ou do ambiente
     POSTGRES_DB: str = "hotel_db_dev"
     POSTGRES_PORT: str = "5432"
 
@@ -20,11 +20,11 @@ class Settings(BaseSettings):
         return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_SERVER}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
 
     # Configurações do MongoDB
-    MONGODB_URL: str = "mongodb://admin:admin123@localhost:27017"
+    MONGODB_URL: str  # obrigatório: vem do .env ou do ambiente
     MONGODB_DB: str = "hotel_mongo_dev"
 
     # Configurações do RabbitMQ
-    RABBITMQ_URL: str = "amqp://guest:guest@localhost:5672/"
+    RABBITMQ_URL: str  # obrigatório: vem do .env ou do ambiente
 
 
 settings = Settings()

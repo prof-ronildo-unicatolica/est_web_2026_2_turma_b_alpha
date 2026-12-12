@@ -18,8 +18,10 @@ COPY pyproject.toml poetry.lock poetry.toml ./
 RUN poetry config virtualenvs.create false \
     && poetry install --no-interaction --no-ansi --without dev
 
-# Copia o restante do codigo
-COPY . .
+# Copia somente o que a aplicacao precisa (sem .env, testes ou .git)
+COPY alembic.ini ./
+COPY alembic/ ./alembic/
+COPY app/ ./app/
 
 EXPOSE 8000
 

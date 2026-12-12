@@ -8,7 +8,7 @@ services:
     restart: unless-stopped #always
     environment:
       - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=hotel_db_dev
     ports:
       - "5432:5432"
@@ -26,7 +26,7 @@ services:
     restart: unless-stopped
     environment:
       - MONGO_INITDB_ROOT_USERNAME=admin
-      - MONGO_INITDB_ROOT_PASSWORD=admin123
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASSWORD}
     ports:
       - "27017:27017"
     volumes:
@@ -43,7 +43,7 @@ services:
     restart: unless-stopped
     environment:
       - RABBITMQ_DEFAULT_USER=guest
-      - RABBITMQ_DEFAULT_PASS=guest
+      - RABBITMQ_DEFAULT_PASS=${RABBITMQ_PASSWORD}
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -63,12 +63,12 @@ services:
     environment:
       - POSTGRES_SERVER=postgres
       - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=hotel_db_dev
       - POSTGRES_PORT=5432
-      - MONGODB_URL=mongodb://admin:admin123@mongodb:27017
+      - MONGODB_URL=mongodb://admin:${MONGO_PASSWORD}@mongodb:27017
       - MONGODB_DB=hotel_mongo_dev
-      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+      - RABBITMQ_URL=amqp://guest:${RABBITMQ_PASSWORD}@rabbitmq:5672/
     ports:
       - "8000:8000"
     depends_on:
@@ -94,12 +94,12 @@ services:
     environment:
       - POSTGRES_SERVER=postgres
       - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=hotel_db_dev
       - POSTGRES_PORT=5432
-      - MONGODB_URL=mongodb://admin:admin123@mongodb:27017
+      - MONGODB_URL=mongodb://admin:${MONGO_PASSWORD}@mongodb:27017
       - MONGODB_DB=hotel_mongo_dev
-      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+      - RABBITMQ_URL=amqp://guest:${RABBITMQ_PASSWORD}@rabbitmq:5672/
     depends_on:
       postgres:
         condition: service_healthy
