@@ -24,11 +24,18 @@ Para colocar tudo no ar:
 git clone <url-ssh-deste-repositorio>
 cd <pasta-do-repositorio>
 
-# 2. Suba a stack completa (a primeira vez demora alguns minutos)
+# 2. Crie o arquivo .env com as senhas (ele não vai para o Git)
+#    No PowerShell (Windows):
+Copy-Item .env.exemplo .env
+#    No Linux/Mac:
+# cp .env.exemplo .env
+#    Depois abra o arquivo .env e troque "defina_a_senha_aqui" por uma senha de sua escolha.
+
+# 3. Suba a stack completa (a primeira vez demora alguns minutos)
 docker compose up -d --build
 
-# 3. Confirme que a API respondeu
-curl http://localhost:8000/health
+# 4. Confirme que a API respondeu
+curl http://localhost:8000/api/v1/health
 ```
 
 | Serviço | Endereço |
